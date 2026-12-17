@@ -1,0 +1,563 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:OyunArsivi"
+        x:Class="OyunArsivi.MainWindow"
+        Title="Oyun Kütüphanem" Width="1500" Height="920"
+        MinWidth="1300" MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0E1A" RequestedThemeVariant="Dark">
+
+  <Window.Styles>
+    <!-- ===== Genel ===== -->
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#8B98AE"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Background" Value="#0B1120"/>
+      <Setter Property="BorderBrush" Value="#243049"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Background" Value="#0B1120"/>
+      <Setter Property="BorderBrush" Value="#243049"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="#EF4444"/>
+      <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+    <Style Selector="ComboBox.invalid">
+      <Setter Property="BorderBrush" Value="#EF4444"/>
+      <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <!-- ===== Butonlar ===== -->
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="14,10"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Background">
+        <Setter.Value>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#8B5CF6" Offset="0"/>
+            <GradientStop Color="#6D28D9" Offset="1"/>
+          </LinearGradientBrush>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#6D28D9"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.danger">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Background" Value="#DC2626"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B91C1C"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.secondary">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Background" Value="#1A2236"/>
+      <Setter Property="Foreground" Value="#E2E8F0"/>
+      <Setter Property="BorderBrush" Value="#2B3650"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#24304A"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <!-- Sol menü düğmeleri -->
+    <Style Selector="Button.nav">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#B6C2D6"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="Padding" Value="14,11"/>
+      <Setter Property="CornerRadius" Value="12"/>
+    </Style>
+    <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#151C2E"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background">
+        <Setter.Value>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+            <GradientStop Color="#3B2A8A" Offset="0"/>
+            <GradientStop Color="#231B55" Offset="1"/>
+          </LinearGradientBrush>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.nav.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#332A78"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <!-- ===== Oyun kartları (ListBox elemanı) ===== -->
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="7"/>
+      <Setter Property="CornerRadius" Value="16"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+    <Style Selector="ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="#475569"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="#8B5CF6"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="#A78BFA"/>
+    </Style>
+
+    <!-- ===== Analiz sayfası için paneller ===== -->
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="#121829"/>
+      <Setter Property="BorderBrush" Value="#1F2937"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="18"/>
+      <Setter Property="Padding" Value="22"/>
+    </Style>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Margin" Value="0,0,0,16"/>
+    </Style>
+
+    <!-- ===== Rozetler ===== -->
+    <Style Selector="Border.badge">
+      <Setter Property="Background" Value="#334155"/>
+      <Setter Property="CornerRadius" Value="20"/>
+      <Setter Property="Padding" Value="10,3"/>
+    </Style>
+    <Style Selector="Border.badge > TextBlock">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Border.badge.rating">
+      <Setter Property="Background" Value="#F59E0B"/>
+    </Style>
+    <Style Selector="Border.badge.rating > TextBlock">
+      <Setter Property="Foreground" Value="#1F2937"/>
+    </Style>
+    <Style Selector="Border.badge.planned">
+      <Setter Property="Background" Value="#475569"/>
+    </Style>
+    <Style Selector="Border.badge.playing">
+      <Setter Property="Background" Value="#2563EB"/>
+    </Style>
+    <Style Selector="Border.badge.done">
+      <Setter Property="Background" Value="#16A34A"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="236,*,420">
+
+    <!-- ================= SOL MENÜ ================= -->
+    <Border Grid.Column="0" Background="#0C111E" BorderBrush="#161E30" BorderThickness="0,0,1,0">
+      <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="18,24,18,20">
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="4,0,0,26">
+          <Border Width="46" Height="46" CornerRadius="14">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#8B5CF6" Offset="0"/>
+                <GradientStop Color="#06B6D4" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+            <!-- Oyun kolu simgesi -->
+            <Canvas Width="46" Height="46">
+              <Border Canvas.Left="7" Canvas.Top="14" Width="32" Height="19" CornerRadius="9.5" Background="White"/>
+              <Border Canvas.Left="5" Canvas.Top="20" Width="9" Height="13" CornerRadius="5" Background="White"/>
+              <Border Canvas.Left="32" Canvas.Top="20" Width="9" Height="13" CornerRadius="5" Background="White"/>
+              <Border Canvas.Left="12" Canvas.Top="22.4" Width="9" Height="2.8" CornerRadius="1.4" Background="#5B21B6"/>
+              <Border Canvas.Left="15.1" Canvas.Top="19.3" Width="2.8" Height="9" CornerRadius="1.4" Background="#5B21B6"/>
+              <Border Canvas.Left="26" Canvas.Top="19.5" Width="4.4" Height="4.4" CornerRadius="2.2" Background="#06B6D4"/>
+              <Border Canvas.Left="30.6" Canvas.Top="24" Width="4.4" Height="4.4" CornerRadius="2.2" Background="#8B5CF6"/>
+            </Canvas>
+          </Border>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="OYUN" FontSize="16" FontWeight="ExtraBold" Foreground="White" LineHeight="17"/>
+            <TextBlock Text="KÜTÜPHANEM" FontSize="16" FontWeight="ExtraBold" Foreground="#A78BFA" LineHeight="17"/>
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Spacing="4">
+          <TextBlock Text="GÖRÜNÜM" FontSize="11" FontWeight="Bold" Foreground="#5B6B85" Margin="6,0,0,8"/>
+
+          <Button x:Name="NavLibrary" Classes="nav active" Tag="library" Click="ViewNav_Click">
+            <Grid ColumnDefinitions="Auto,*">
+              <Border Width="9" Height="9" CornerRadius="3" Background="#A78BFA" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="Kütüphane" Margin="12,0,0,0"/>
+            </Grid>
+          </Button>
+          <Button x:Name="NavAnalysis" Classes="nav" Tag="analysis" Click="ViewNav_Click">
+            <Grid ColumnDefinitions="Auto,*">
+              <Border Width="9" Height="9" CornerRadius="3" Background="#FBBF24" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="Analiz" Margin="12,0,0,0"/>
+            </Grid>
+          </Button>
+
+          <TextBlock Text="DURUM" FontSize="11" FontWeight="Bold" Foreground="#5B6B85" Margin="6,20,0,8"/>
+
+          <Button x:Name="ChipAll" Classes="nav active" Tag="Tümü" Click="StatusChip_Click">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Width="9" Height="9" CornerRadius="5" Background="#A78BFA" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="Tüm oyunlar" Margin="12,0,0,0"/>
+              <TextBlock x:Name="CountAll" Grid.Column="2" Text="0" Foreground="#8B98AE"/>
+            </Grid>
+          </Button>
+          <Button x:Name="ChipPlanned" Classes="nav" Tag="Oynanacak" Click="StatusChip_Click">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Width="9" Height="9" CornerRadius="5" Background="#94A3B8" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="Oynanacak" Margin="12,0,0,0"/>
+              <TextBlock x:Name="CountPlanned" Grid.Column="2" Text="0" Foreground="#8B98AE"/>
+            </Grid>
+          </Button>
+          <Button x:Name="ChipPlaying" Classes="nav" Tag="Oynanıyor" Click="StatusChip_Click">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Width="9" Height="9" CornerRadius="5" Background="#3B82F6" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="Oynanıyor" Margin="12,0,0,0"/>
+              <TextBlock x:Name="CountPlaying" Grid.Column="2" Text="0" Foreground="#8B98AE"/>
+            </Grid>
+          </Button>
+          <Button x:Name="ChipDone" Classes="nav" Tag="Bitirildi" Click="StatusChip_Click">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Width="9" Height="9" CornerRadius="5" Background="#22C55E" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="Bitirildi" Margin="12,0,0,0"/>
+              <TextBlock x:Name="CountDone" Grid.Column="2" Text="0" Foreground="#8B98AE"/>
+            </Grid>
+          </Button>
+        </StackPanel>
+
+        <!-- Alt kısım: özet kartı ve araçlar -->
+        <StackPanel Grid.Row="3" Spacing="12" VerticalAlignment="Bottom">
+          <Border Background="#121829" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="16" Padding="16">
+            <Grid ColumnDefinitions="*,*">
+              <StackPanel Grid.Column="0">
+                <TextBlock x:Name="TotalText" Text="0" FontSize="26" FontWeight="ExtraBold" Foreground="White"/>
+                <TextBlock Text="Toplam oyun" FontSize="11" Foreground="#8B98AE"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1">
+                <TextBlock x:Name="AvgText" Text="-" FontSize="26" FontWeight="ExtraBold" Foreground="#FBBF24"/>
+                <TextBlock Text="Ortalama puan" FontSize="11" Foreground="#8B98AE"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <Button x:Name="LoadSamplesButton" Classes="secondary" FontSize="12" Padding="12,9"
+                  Content="Örnek oyunları yükle" Click="LoadSamplesButton_Click"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- ================= ORTA: KÜTÜPHANE ================= -->
+    <Grid x:Name="LibraryView" Grid.Column="1" Margin="30,26,30,10" RowDefinitions="Auto,Auto,Auto,*">
+
+      <!-- Başlık satırı -->
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+        <StackPanel>
+          <TextBlock Text="Kütüphane" FontSize="30" FontWeight="ExtraBold" Foreground="White"/>
+          <TextBlock Text="Oyun koleksiyonunu tek yerden yönet." FontSize="14" Foreground="#8B98AE"/>
+        </StackPanel>
+        <Border Grid.Column="1" Background="#121829" BorderBrush="#1F2937" BorderThickness="1"
+                CornerRadius="20" Padding="14,7" VerticalAlignment="Center">
+          <TextBlock x:Name="CountText" FontSize="13" Foreground="#CBD5E1"/>
+        </Border>
+      </Grid>
+
+      <!-- Seçili / öne çıkan oyun -->
+      <Border Grid.Row="1" Height="232" CornerRadius="22" ClipToBounds="True" Margin="0,20,0,20"
+              BoxShadow="0 14 34 0 #66000000" BorderBrush="#1F2937" BorderThickness="1">
+        <Grid>
+          <Border x:Name="HeroBackground"/>
+          <Image x:Name="HeroImage" Stretch="UniformToFill" Opacity="0.55">
+            <Image.Effect>
+              <BlurEffect Radius="30"/>
+            </Image.Effect>
+          </Image>
+          <Border>
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                <GradientStop Color="#F20A0E1A" Offset="0"/>
+                <GradientStop Color="#A60A0E1A" Offset="0.55"/>
+                <GradientStop Color="#330A0E1A" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+          </Border>
+
+          <Grid ColumnDefinitions="Auto,28,*,Auto" Margin="30,0,34,0">
+            <Border x:Name="HeroCoverBox" Grid.Column="0" Width="130" Height="174" CornerRadius="14"
+                    ClipToBounds="True" VerticalAlignment="Center" BorderBrush="#40FFFFFF"
+                    BorderThickness="1" BoxShadow="0 12 28 0 #90000000">
+              <Image x:Name="HeroCoverImage" Stretch="UniformToFill"/>
+            </Border>
+
+            <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="6">
+              <TextBlock x:Name="HeroLabel" FontSize="12" FontWeight="Bold" Foreground="#A78BFA"/>
+              <TextBlock x:Name="HeroTitle" FontSize="36" FontWeight="ExtraBold" Foreground="White"
+                         TextTrimming="CharacterEllipsis"/>
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock x:Name="HeroSub" FontSize="14" Foreground="#CBD5E1" VerticalAlignment="Center"/>
+                <Border x:Name="HeroStatusBadge" Classes="badge" VerticalAlignment="Center">
+                  <TextBlock x:Name="HeroStatus"/>
+                </Border>
+              </StackPanel>
+              <TextBlock x:Name="HeroNotes" FontSize="14" FontStyle="Italic" Foreground="#B6C2D6"
+                         TextWrapping="Wrap" MaxLines="2" MaxWidth="560" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <Border x:Name="HeroRingBox" Grid.Column="3" Width="92" Height="92" CornerRadius="46"
+                    BorderThickness="5" BorderBrush="#F59E0B" Background="#66000000"
+                    VerticalAlignment="Center">
+              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock x:Name="HeroScore" FontSize="30" FontWeight="ExtraBold" Foreground="White"
+                           HorizontalAlignment="Center" LineHeight="32"/>
+                <TextBlock Text="/ 10" FontSize="11" Foreground="#CBD5E1" HorizontalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </Grid>
+      </Border>
+
+      <!-- Arama, filtre ve sıralama -->
+      <Grid Grid.Row="2" Margin="0,0,0,8" ColumnDefinitions="*,12,170,12,200,12,Auto">
+        <StackPanel Grid.Column="0" Spacing="4">
+          <TextBlock Classes="label" Text="OYUN ADINA GÖRE ARA"/>
+          <TextBox x:Name="SearchBox" TextChanged="Search_TextChanged"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="4">
+          <TextBlock Classes="label" Text="TÜRE GÖRE FİLTRE"/>
+          <ComboBox x:Name="GenreFilter" SelectionChanged="Filter_SelectionChanged"/>
+        </StackPanel>
+        <StackPanel Grid.Column="4" Spacing="4">
+          <TextBlock Classes="label" Text="SIRALA"/>
+          <ComboBox x:Name="SortBox" SelectionChanged="Filter_SelectionChanged"/>
+        </StackPanel>
+        <Button x:Name="ClearFilterButton" Grid.Column="6" Classes="secondary" VerticalAlignment="Bottom"
+                Content="Filtreyi temizle" Click="ClearFilterButton_Click"/>
+      </Grid>
+
+      <!-- Oyun kartları -->
+      <Grid Grid.Row="3">
+        <ListBox x:Name="GameList" Background="Transparent" BorderThickness="0"
+                 Margin="-7,0,0,0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 SelectionChanged="GameList_SelectionChanged">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel/>
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="local:Game">
+              <Border Width="178" CornerRadius="14" ClipToBounds="True" Background="#121829"
+                      BorderBrush="#1C2540" BorderThickness="1" BoxShadow="0 10 24 0 #55000000">
+                <StackPanel>
+                  <Grid Height="237">
+                    <Border Background="{Binding PosterBrush}"/>
+                    <TextBlock Text="{Binding Initials}" IsVisible="{Binding NoCover}"
+                               FontSize="54" FontWeight="ExtraBold" Foreground="#40FFFFFF"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Image Source="{Binding CoverImage}" Stretch="UniformToFill"/>
+                    <Border Classes="badge rating" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="0,10,10,0">
+                      <TextBlock Text="{Binding RatingText}"/>
+                    </Border>
+                  </Grid>
+                  <StackPanel Margin="13,11,13,13" Spacing="3">
+                    <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"
+                               Foreground="White" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="#8B98AE"
+                               TextTrimming="CharacterEllipsis"/>
+                    <Border Classes="badge" HorizontalAlignment="Left" Margin="0,7,0,0"
+                            Classes.planned="{Binding IsPlanned}"
+                            Classes.playing="{Binding IsPlaying}"
+                            Classes.done="{Binding IsDone}">
+                      <TextBlock Text="{Binding Status}"/>
+                    </Border>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   TextAlignment="Center" TextWrapping="Wrap" FontSize="16" Foreground="#64748B"
+                   IsHitTestVisible="False"/>
+      </Grid>
+    </Grid>
+
+    <!-- ================= ORTA: ANALİZ SAYFASI ================= -->
+    <ScrollViewer x:Name="AnalysisView" Grid.Column="1" IsVisible="False" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="30,26,30,28" Spacing="18">
+        <StackPanel>
+          <TextBlock Text="Analiz" FontSize="30" FontWeight="ExtraBold" Foreground="White"/>
+          <TextBlock Text="Koleksiyonunun sayılarla özeti. Her değişiklikte otomatik güncellenir." FontSize="14" Foreground="#8B98AE"/>
+        </StackPanel>
+
+        <WrapPanel x:Name="KpiPanel"/>
+
+        <Grid ColumnDefinitions="*,16,*">
+          <Border Grid.Column="0" Classes="panel">
+            <StackPanel>
+              <TextBlock Classes="h2" Text="Türe göre oyun sayısı"/>
+              <StackPanel x:Name="GenreBars" Spacing="10"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="2" Classes="panel">
+            <StackPanel>
+              <TextBlock Classes="h2" Text="Platforma göre oyun sayısı"/>
+              <StackPanel x:Name="PlatformBars" Spacing="10"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,16,*">
+          <Border Grid.Column="0" Classes="panel">
+            <StackPanel>
+              <TextBlock Classes="h2" Text="Duruma göre dağılım"/>
+              <StackPanel x:Name="StatusBars" Spacing="10"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="2" Classes="panel">
+            <StackPanel>
+              <TextBlock Classes="h2" Text="Türe göre ortalama puan"/>
+              <StackPanel x:Name="RatingBars" Spacing="10"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <Border Classes="panel">
+          <StackPanel>
+            <TextBlock Classes="h2" Text="En yüksek puanlı 5 oyun"/>
+            <StackPanel x:Name="TopList" Spacing="2"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- ================= SAĞ: FORM PANELİ ================= -->
+    <Border Grid.Column="2" Background="#0E1424" BorderBrush="#1B2436" BorderThickness="1,0,0,0">
+      <Grid RowDefinitions="Auto,*,Auto">
+
+        <StackPanel Grid.Row="0" Margin="26,24,26,10" Spacing="14">
+          <StackPanel Spacing="2">
+            <TextBlock Text="OYUN KAYDI" FontSize="11" FontWeight="Bold" Foreground="#A78BFA"/>
+            <TextBlock x:Name="FormTitle" Text="Yeni oyun ekle" FontSize="24" FontWeight="ExtraBold"
+                       Foreground="White" TextWrapping="Wrap"/>
+          </StackPanel>
+
+          <Grid ColumnDefinitions="96,16,*">
+            <Border Grid.Column="0" Width="96" Height="128" CornerRadius="12" ClipToBounds="True"
+                    Background="#1A2236" BorderBrush="#2B3650" BorderThickness="1"
+                    BoxShadow="0 6 16 0 #50000000">
+              <Grid>
+                <TextBlock x:Name="FormCoverPlaceholder" Text="Kapak görseli yok" FontSize="12"
+                           Foreground="#64748B" TextAlignment="Center" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8"/>
+                <Image x:Name="FormCoverImage" Stretch="UniformToFill"/>
+              </Grid>
+            </Border>
+            <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="8">
+              <TextBlock Text="Kapak görseli" FontSize="13" FontWeight="SemiBold" Foreground="#E2E8F0"/>
+              <Button x:Name="AutoCoverButton" Classes="primary" Padding="10,9" FontSize="13"
+                      Content="Kapağı otomatik bul" Click="AutoCoverButton_Click"
+                      ToolTip.Tip="Oyun adına göre Steam'den resmî kapağı getirir (internet gerekir)"/>
+              <Grid ColumnDefinitions="*,8,*">
+                <Button x:Name="PickCoverButton" Classes="secondary" Padding="8,8" FontSize="12"
+                        Content="Görsel seç" Click="PickCoverButton_Click"/>
+                <Button x:Name="RemoveCoverButton" Grid.Column="2" Classes="secondary" Padding="8,8" FontSize="12"
+                        Content="Kaldır" Click="RemoveCoverButton_Click"/>
+              </Grid>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="26,6,26,10" Spacing="6">
+            <TextBlock Classes="label" Text="OYUN ADI *"/>
+            <TextBox x:Name="TitleBox"/>
+
+            <Grid ColumnDefinitions="*,12,*" Margin="0,6,0,0">
+              <StackPanel Grid.Column="0" Spacing="6">
+                <TextBlock Classes="label" Text="PLATFORM *"/>
+                <ComboBox x:Name="PlatformBox"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="6">
+                <TextBlock Classes="label" Text="TÜR *"/>
+                <ComboBox x:Name="GenreBox"/>
+              </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,12,*" Margin="0,6,0,0">
+              <StackPanel Grid.Column="0" Spacing="6">
+                <TextBlock Classes="label" Text="ÇIKIŞ YILI *"/>
+                <TextBox x:Name="YearBox"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="6">
+                <TextBlock Classes="label" Text="PUAN (1-10) *"/>
+                <TextBox x:Name="RatingBox"/>
+              </StackPanel>
+            </Grid>
+
+            <StackPanel Spacing="6" Margin="0,6,0,0">
+              <TextBlock Classes="label" Text="DURUM *"/>
+              <ComboBox x:Name="StatusBox"/>
+            </StackPanel>
+
+            <StackPanel Spacing="6" Margin="0,6,0,0">
+              <TextBlock Classes="label" Text="NOT (İSTEĞE BAĞLI)"/>
+              <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" Height="76"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="#0B1120" BorderBrush="#1B2436" BorderThickness="0,1,0,0"
+                Padding="26,16,26,22">
+          <StackPanel Spacing="12">
+            <Border x:Name="MessageBar" Padding="12,10" CornerRadius="10" Background="#0B2E1F">
+              <TextBlock x:Name="MessageText" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            </Border>
+
+            <Grid ColumnDefinitions="*,10,*" RowDefinitions="Auto,10,Auto">
+              <Button x:Name="AddButton" Grid.Row="0" Grid.ColumnSpan="3" Classes="primary"
+                      Padding="14,13" FontSize="15" Content="Oyunu ekle" Click="AddButton_Click"/>
+              <Button x:Name="UpdateButton" Grid.Row="2" Grid.Column="0" Classes="secondary"
+                      Content="Güncelle" IsEnabled="False" Click="UpdateButton_Click"/>
+              <Button x:Name="DeleteButton" Grid.Row="2" Grid.Column="2" Classes="danger"
+                      Content="Sil" IsEnabled="False" Click="DeleteButton_Click"/>
+            </Grid>
+            <Button x:Name="ClearFormButton" Classes="secondary" Content="Formu temizle"
+                    Click="ClearFormButton_Click"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

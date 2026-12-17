@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+/oyunlar.json
+/oyunlar.json.bozuk
+/Covers/
