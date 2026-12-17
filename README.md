@@ -51,8 +51,8 @@ Oyun Kütüphanem, oynadığı ya da oynamak istediği oyunları tek yerde tutma
 1. [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) ve Visual Studio Code kurulu olmalıdır.
 2. Depoyu indirin:
    ```bash
-   git clone <depo-bağlantısı>
-   cd <depo-klasörü>
+    git clone https://github.com/melek-celik/OyunKutuphanem.git
+   cd OyunKutuphanem
    ```
 3. VS Code'da **File > Open Folder** ile bu klasörü açın (içinde `OyunArsivi.csproj` dosyası olmalıdır).
 4. **Terminal > New Terminal** ile terminal açın ve çalıştırın:
